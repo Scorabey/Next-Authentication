@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
+  output: "standalone",
   cacheComponents: true,
   partialPrefetching: true,
   logging: {
@@ -11,8 +12,8 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: process.env.NEXT_PUBLIC_STORAGE_HOSTNAME!,
-        pathname: process.env.NEXT_PUBLIC_STORAGE_PATHNAME!
+        hostname: process.env.STORAGE_HOSTNAME!,
+        pathname: process.env.STORAGE_PATHNAME!
       },
     ],
   },

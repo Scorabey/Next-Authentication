@@ -1,25 +1,23 @@
-import { BASE_URL, ISignOut } from "@/shared"
+import { BASE_CONFIG, ISignOut } from "@/shared"
 import axios, { AxiosInstance, AxiosRequestConfig } from "axios"
 
 
 export class SignOutApi
-    implements ISignOut
-{
-    private readonly http: AxiosInstance
-    private readonly url: string
+  implements ISignOut {
+  private readonly http: AxiosInstance
+  private readonly url: string
 
-    constructor(
-        config?: AxiosRequestConfig
-    ) {
-        this.url = "/auth/sign-out"
-        this.http = axios.create({ 
-            baseURL: BASE_URL, 
-            withCredentials: true, 
-            ...config 
-        })
-    }
+  constructor(
+    config?: AxiosRequestConfig
+  ) {
+    this.url = "/auth/sign-out"
+    this.http = axios.create({
+      ...BASE_CONFIG,
+      ...config
+    })
+  }
 
-    async signOut(): Promise<void> {
-        await this.http.post(this.url) 
-    }
+  async signOut(): Promise<void> {
+    await this.http.post(this.url)
+  }
 }

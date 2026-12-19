@@ -1,24 +1,22 @@
 import axios, { AxiosInstance, AxiosRequestConfig } from "axios"
-import { BASE_URL, IResetApi, ResetDto } from "@/shared"
+import { BASE_CONFIG, IResetApi, ResetDto } from "@/shared"
 
 export class ResetApi
-    implements IResetApi
-{
-    private readonly http: AxiosInstance
-    private readonly url: string
+  implements IResetApi {
+  private readonly http: AxiosInstance
+  private readonly url: string
 
-    constructor(
-        config?: AxiosRequestConfig
-    ) {
-        this.url = "/auth/password/reset"
-        this.http = axios.create({ 
-            baseURL: BASE_URL, 
-            withCredentials: true,
-            ...config 
-        })
-    }
+  constructor(
+    config?: AxiosRequestConfig
+  ) {
+    this.url = "/auth/password/reset"
+    this.http = axios.create({
+      ...BASE_CONFIG,
+      ...config
+    })
+  }
 
-    reset({ password, token }: Omit<ResetDto, "confirm">) {
-        return this.http.post(this.url, { password, token })
-    }
+  reset({ password, token }: Omit<ResetDto, "confirm">) {
+    return this.http.post(this.url, { password, token })
+  }
 }
