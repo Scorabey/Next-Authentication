@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
   logging: {
     fetches: { fullUrl: true }
   },
+  allowedDevOrigins: ['192.168.31.234'],
   images: {
     remotePatterns: [
       {

@@ -41,7 +41,7 @@ RUN npm run build
 FROM node:22-alpine AS run
 WORKDIR /opt/app
 ENV NODE_ENV=production
-ENV HOSTNAME=127.0.0.1
+ENV HOSTNAME=0.0.0.0
 ENV PORT=3000
 COPY --from=build /opt/app/public ./public
 COPY --from=build /opt/app/.next/standalone ./
