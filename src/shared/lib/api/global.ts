@@ -1,9 +1,6 @@
-import { type IApi, ISchemas } from "@/shared";
+import { type IApi, ISchemas, BASE_CONFIG } from "@/shared";
 import axios, { AxiosInstance, AxiosRequestConfig } from "axios";
 import { z } from "zod"
-
-export const BASE_URL = `${process.env.NEXT_PUBLIC_API_PROTOCOL}://${process.env.NEXT_PUBLIC_API_DOMAIN}:${process.env.NEXT_PUBLIC_API_PORT}`
-export const BASE_CONFIG: AxiosRequestConfig = { baseURL: BASE_URL, withCredentials: true }
 
 export class GlobalApi<T, TCreate, TUpdate>
   implements IApi<T, TCreate, TUpdate> {

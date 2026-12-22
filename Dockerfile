@@ -13,9 +13,11 @@ ENV HOSTNAME=0.0.0.0
 ENV PORT=3000
 
 COPY --from=deps /opt/app/node_modules ./node_modules
-COPY . .
+COPY --chown=1000:1000 . .
 
 EXPOSE 3000
+RUN chown 1000:1000 /opt/app
+USER 1000:1000
 CMD ["npm", "run", "dev"]
 
 # Stage build: 02:2
@@ -38,7 +40,7 @@ COPY . .
 RUN npm run build
 
 # Stage runner: 03
-FROM node:22-alpine AS run
+FROM node:22-alpine AS prod
 WORKDIR /opt/app
 ENV NODE_ENV=production
 ENV HOSTNAME=0.0.0.0
@@ -47,5 +49,6 @@ COPY --from=build /opt/app/public ./public
 COPY --from=build /opt/app/.next/standalone ./
 COPY --from=build /opt/app/.next/static ./.next/static
 EXPOSE 3000
-USER node
+RUN mkdir -p .next/cache && chown -R 1000:1000 .next/cache
+USER 1000:1000
 CMD ["node", "server.js"]
